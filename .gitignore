@@ -2,3 +2,4 @@ _unused/
 .claude/
 .DS_Store
 Thumbs.db
+private/

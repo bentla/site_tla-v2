@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espace membre | Méthode TLA</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../logo-TLA.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#000;--card:#111114;--card2:#18181d;--line:rgba(255,255,255,.09);--txt:#fff;--soft:#b7b7c2;--mute:#7b7b88;--v:#AC58E9;--v2:#8B3DC4;--ok:#3ecf8e;--nav:64px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:'Archivo',system-ui,sans-serif;min-height:100vh;
+  padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px);-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top img{height:28px;display:block}
+.who{font-size:12px;font-weight:700;color:var(--soft);padding:8px 14px;border-radius:99px;border:1px solid var(--line)}
+.who.on{color:var(--ok);border-color:rgba(62,207,142,.4)}
+main{max-width:760px;margin:0 auto;padding:18px 16px 8px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+h2{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--v);margin:26px 0 12px}
+.sub{color:var(--soft);font-size:14px;line-height:1.5;margin-top:8px}
+.banner{margin:16px 0 4px;padding:16px;border-radius:16px;background:linear-gradient(140deg,rgba(172,88,233,.2),rgba(172,88,233,.05));border:1px solid rgba(172,88,233,.35)}
+.banner b{display:block;font-size:15px;margin-bottom:4px}
+.banner p{font-size:13px;color:var(--soft);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;
+  background:var(--v);color:#fff;font-weight:800;font-size:15px;margin-top:12px;width:100%}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.theme{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:118px;padding:14px;border-radius:16px;
+  background:var(--card);border:1px solid var(--line);text-align:left;overflow:hidden}
+.theme::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(172,88,233,.28),transparent 60%)}
+.theme>*{position:relative}
+.theme b{font-size:15px;line-height:1.2}
+.theme small{display:block;margin-top:5px;color:var(--soft);font-size:12px}
+.search{width:100%;min-height:48px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;outline:none}
+.search:focus{border-color:var(--v)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:38px;padding:0 15px;border-radius:99px;border:1px solid var(--line);color:var(--soft);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--v);border-color:var(--v);color:#fff}
+.list{display:flex;flex-direction:column;gap:10px}
+.vid{display:flex;gap:12px;align-items:center;width:100%;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left}
+.vid:active{background:var(--card2)}
+.pl{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,#2a1640,#150b22);border:1px solid rgba(172,88,233,.3)}
+.pl svg{width:20px;height:20px;fill:#fff}
+.vid.seen .pl{background:rgba(62,207,142,.15);border-color:rgba(62,207,142,.4)}
+.vi{flex:1;min-width:0}
+.vi b{display:block;font-size:15px;line-height:1.25}
+.vi span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:rgba(172,88,233,.18);color:#d9b3fa;margin-right:6px}
+.tag.free{background:rgba(62,207,142,.16);color:var(--ok)}
+.heart{flex:none;width:40px;height:40px;display:grid;place-items:center;color:var(--mute)}
+.heart.on{color:#ff5c8a}
+.heart svg{width:20px;height:20px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--soft);font-weight:700;font-size:14px;min-height:40px;margin-bottom:6px}
+.empty{padding:34px 10px;text-align:center;color:var(--mute);font-size:14px;line-height:1.5}
+.prog{height:6px;border-radius:9px;background:var(--card2);overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--v);border-radius:9px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,1fr);
+  height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:rgba(8,8,10,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:11px;font-weight:700}
+nav.tabs button.on{color:var(--v)}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* fiche vidéo */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;transform:translateY(100%);visibility:hidden;transition:transform .32s ease,visibility .32s}
+.sheet.open{transform:none;visibility:visible}
+.sheet .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:rgba(0,0,0,.9);backdrop-filter:blur(12px)}
+.sheet .in{max-width:760px;margin:0 auto;padding:0 16px 40px}
+.player{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0b0b0e;border:1px solid var(--line)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center;
+  background:radial-gradient(100% 100% at 50% 0%,rgba(172,88,233,.25),#0b0b0e 70%)}
+.lock svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:2}
+.lock p{font-size:13px;color:var(--soft);max-width:300px;line-height:1.4}
+.lock .btn{margin-top:4px;width:auto;min-height:44px}
+.parts{display:flex;gap:8px;margin-top:10px}
+.sheet h1{font-size:22px;margin-top:16px}
+.sheet .desc{color:var(--soft);font-size:15px;line-height:1.6;margin-top:10px}
+.row{display:flex;gap:10px;margin-top:16px}
+.row .btn{margin-top:0;flex:1}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pn button{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;padding:8px 12px;text-align:left;color:var(--soft)}
+.pn button small{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+.pn button:disabled{opacity:.3}
+/* connexion */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.7)}
+.modal.open{display:flex}
+.card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.modal{align-items:center}.card{border-radius:22px}}
+.card h3{font-size:20px;font-weight:900}
+.card .search{margin-top:14px}
+.msg{margin-top:12px;font-size:13px;color:var(--soft);line-height:1.5}
+.msg.err{color:#ff7a8a}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="../index.html" aria-label="Retour au site"><img src="../logo-TLA.svg" alt="Train Like Athlete"></a>
+  <button class="who" id="who" type="button">Se connecter</button>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" aria-label="Navigation">
+  <button data-go="#/" id="t-home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button data-go="#/bibliotheque" id="t-lib"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Vidéos</button>
+  <button data-go="#/favoris" id="t-fav"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>Favoris</button>
+  <button data-go="#/compte" id="t-acc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Compte</button>
+</nav>
+
+<section class="sheet" id="sheet" aria-label="Vidéo"></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Connexion">
+  <div class="card">
+    <h3>Connexion à ton espace</h3>
+    <p class="msg">Entre l'e-mail utilisé pour ton achat. On t'envoie un lien de connexion, sans mot de passe.</p>
+    <input class="search" id="email" type="email" inputmode="email" autocomplete="email" placeholder="ton@email.com">
+    <button class="btn" id="send" type="button">Recevoir mon lien</button>
+    <button class="btn ghost" id="close" type="button">Fermer</button>
+    <p class="msg" id="loginMsg" role="status"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="catalogue.js"></script>
+<script>
+(function(){
+var CAT = window.TLA_CATALOGUE, CFG = window.TLA_CONFIG || {};
+var BUY = 'https://buy.stripe.com/8x26oIc3O3fBcIRdhn7kc09';
+var V = CAT.videos, byId = {}, theme = {}, level = {};
+V.forEach(function(v){byId[v.id]=v;});
+CAT.themes.forEach(function(t){theme[t.id]=t;});
+CAT.levels.forEach(function(l){level[l.id]=l.name;});
+
+// ---- stockage local (vu, favoris, dernière vidéo)
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var seen = load('tla_seen',{}), fav = load('tla_fav',{}), last = load('tla_last',null);
+
+// ---- mesure (GA4 seulement si consentement déjà donné sur le site)
+(function(){
+  var ok=false;try{ok=localStorage.getItem('tla_consent')==='granted';}catch(e){}
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+  if(ok){gtag('js',new Date());gtag('config','G-X5Y7K0NCTT',{anonymize_ip:true});
+    var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-X5Y7K0NCTT';document.head.appendChild(s);}
+  window.track=function(n,p){if(ok)gtag('event',n,p||{});};
+})();
+
+// ---- accès : Supabase si configuré, sinon aperçu verrouillé
+var sb=null, session=null, member=false;
+function backendReady(){return !!(CFG.supabaseUrl && CFG.supabaseKey && window.supabase);}
+function initAuth(cb){
+  if(!(CFG.supabaseUrl && CFG.supabaseKey)){cb();return;}
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onload=function(){
+    sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+    sb.auth.getSession().then(function(r){session=r.data.session;return checkMember();}).then(cb);
+    sb.auth.onAuthStateChange(function(_e,s2){session=s2;checkMember().then(function(){setWho();route();});});
+  };
+  s.onerror=cb;document.head.appendChild(s);
+}
+function checkMember(){
+  if(!sb||!session){member=false;return Promise.resolve();}
+  return sb.rpc('is_member').then(function(r){member=!!r.data;});
+}
+function getClips(id){
+  if(!backendReady()) return Promise.resolve(null);
+  return sb.rpc('get_video',{vid:id}).then(function(r){return (r.data&&r.data.length)?r.data:null;});
+}
+
+// ---- utilitaires
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return m?(m+' min'+(r>=10?' '+r:'')):(r+' s');}
+var ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
+var ICON_HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>';
+function vcard(v){
+  return '<div class="vid'+(seen[v.id]?' seen':'')+'" data-open="'+v.id+'" role="button" tabindex="0">'+
+    '<div class="pl">'+ICON_PLAY+'</div>'+
+    '<div class="vi"><b>'+esc(v.title)+'</b><span>'+(v.free?'<i class="tag free">Gratuit</i>':'')+'<i class="tag">'+esc(level[v.level])+'</i>'+fmt(v.dur)+'</span></div>'+
+    '<button class="heart'+(fav[v.id]?' on':'')+'" data-fav="'+v.id+'" aria-label="Favori">'+ICON_HEART+'</button></div>';
+}
+function setWho(){
+  var w=document.getElementById('who');
+  if(session){w.textContent=member?'Accès actif':'Mon compte';w.className='who'+(member?' on':'');}
+  else{w.textContent='Se connecter';w.className='who';}
+}
+function setTab(id){['home','lib','fav','acc'].forEach(function(k){document.getElementById('t-'+k).classList.toggle('on',k===id);});}
+function notice(){
+  if(member) return '';
+  var t = backendReady()
+    ? (session ? "Ton compte n'a pas encore d'accès à la bibliothèque. Les vidéos gratuites restent disponibles." : "Connecte-toi avec l'e-mail de ton achat pour débloquer toutes les vidéos.")
+    : "Aperçu de la bibliothèque : tu vois tout le contenu, les vidéos se débloquent à l'ouverture de l'espace membre.";
+  return '<div class="banner"><b>'+(member?'':'Mode aperçu')+'</b><p>'+t+'</p>'+
+    '<a class="btn" href="'+BUY+'" target="_blank" rel="noopener">Accéder à la bibliothèque</a></div>';
+}
+
+// ---- vues
+var view=document.getElementById('view');
+function home(){
+  setTab('home');
+  var total=V.length, done=Object.keys(seen).length;
+  var h='<h1>Ta bibliothèque<br>de boxe</h1><p class="sub">'+total+' vidéos classées par thème, avec une explication pour chacune. Avance à ton rythme.</p>';
+  h+=notice();
+  if(last&&byId[last]){var l=byId[last];h+='<h2>Reprendre</h2><div class="list">'+vcard(l)+'</div>';}
+  h+='<div class="prog" aria-label="Progression"><i style="width:'+Math.round(done/total*100)+'%"></i></div><p class="sub" style="font-size:12px">'+done+' / '+total+' vidéos vues</p>';
+  h+='<h2>Thèmes</h2><div class="grid">';
+  CAT.themes.forEach(function(t){
+    var n=V.filter(function(v){return v.theme===t.id;}).length;
+    h+='<button class="theme" data-go="#/theme/'+t.id+'"><b>'+esc(t.name)+'</b><small>'+n+' vidéo'+(n>1?'s':'')+'</small></button>';
+  });
+  h+='</div>';
+  var fr=V.filter(function(v){return v.free;});
+  if(fr.length){h+='<h2>À essayer gratuitement</h2><div class="list">'+fr.map(vcard).join('')+'</div>';}
+  view.innerHTML=h;
+}
+var q='', lv=0;
+function library(){
+  setTab('lib');
+  var h='<h1>Toutes les vidéos</h1><input class="search" id="q" type="search" placeholder="Rechercher (jab, esquive, corde…)" value="'+esc(q)+'">';
+  h+='<div class="chips"><button class="chip'+(lv===0?' on':'')+'" data-lv="0">Tous niveaux</button>'+
+    CAT.levels.map(function(l){return '<button class="chip'+(lv===l.id?' on':'')+'" data-lv="'+l.id+'">'+esc(l.name)+'</button>';}).join('')+'</div><div id="res"></div>';
+  view.innerHTML=h;
+  var qi=document.getElementById('q');
+  qi.addEventListener('input',function(){q=qi.value;results();});
+  results();
+}
+function results(){
+  var s=q.trim().toLowerCase(), out='';
+  CAT.themes.forEach(function(t){
+    var list=V.filter(function(v){return v.theme===t.id&&(!lv||v.level===lv)&&(!s||(v.title+' '+v.desc).toLowerCase().indexOf(s)>-1);});
+    if(list.length) out+='<h2>'+esc(t.name)+'</h2><div class="list">'+list.map(vcard).join('')+'</div>';
+  });
+  document.getElementById('res').innerHTML=out||'<p class="empty">Aucune vidéo ne correspond. Essaie un autre mot.</p>';
+}
+function themePage(id){
+  setTab('lib');var t=theme[id];if(!t){go('#/bibliotheque');return;}
+  var list=V.filter(function(v){return v.theme===id;});
+  view.innerHTML='<button class="back" data-go="#/">‹ Retour</button><h1>'+esc(t.name)+'</h1><p class="sub">'+esc(t.desc)+'</p><h2>'+list.length+' vidéos</h2><div class="list">'+list.map(vcard).join('')+'</div>';
+}
+function favs(){
+  setTab('fav');var list=V.filter(function(v){return fav[v.id];});
+  view.innerHTML='<h1>Mes favoris</h1>'+(list.length?'<h2>'+list.length+' vidéo'+(list.length>1?'s':'')+'</h2><div class="list">'+list.map(vcard).join('')+'</div>':'<p class="empty">Appuie sur le cœur d\'une vidéo pour la retrouver ici.</p>');
+}
+function account(){
+  setTab('acc');
+  var h='<h1>Mon compte</h1>';
+  if(!backendReady()){h+='<p class="sub">La connexion sera disponible à l\'ouverture de l\'espace membre.</p>'+notice();}
+  else if(!session){h+='<p class="sub">Connecte-toi avec l\'e-mail utilisé pour ton achat.</p><button class="btn" id="login" type="button">Se connecter</button>'+notice();}
+  else{h+='<p class="sub">'+esc(session.user.email)+'</p><div class="banner"><b>'+(member?'Accès complet actif':'Pas encore d\'accès')+'</b><p>'+(member?'Toutes les vidéos de la bibliothèque sont débloquées.':'Achète la bibliothèque avec cet e-mail pour tout débloquer.')+'</p></div>'+
+    (member?'':'<a class="btn" href="'+BUY+'" target="_blank" rel="noopener">Accéder à la bibliothèque</a>')+'<button class="btn ghost" id="logout" type="button">Se déconnecter</button>';}
+  view.innerHTML=h;
+}
+
+// ---- fiche vidéo
+var sheet=document.getElementById('sheet'), cur=null;
+function openVideo(id){
+  var v=byId[id];if(!v)return;cur=id;
+  last=id;save('tla_last',id);
+  var idx=V.filter(function(x){return x.theme===v.theme;}),i=idx.indexOf(v);
+  var prev=idx[i-1],next=idx[i+1];
+  sheet.innerHTML='<div class="bar"><button class="back" id="x" style="margin:0">‹ Fermer</button><button class="heart'+(fav[id]?' on':'')+'" data-fav="'+id+'" aria-label="Favori">'+ICON_HEART+'</button></div>'+
+    '<div class="in"><div class="player" id="player"></div><div class="parts" id="parts"></div>'+
+    '<h1>'+esc(v.title)+'</h1><p style="margin-top:8px"><i class="tag">'+esc(theme[v.theme].name)+'</i><i class="tag">'+esc(level[v.level])+'</i><span class="sub" style="font-size:12px">'+fmt(v.dur)+'</span></p>'+
+    '<p class="desc">'+esc(v.desc)+'</p>'+
+    '<div class="row"><button class="btn'+(seen[id]?' ghost':'')+'" id="done" type="button">'+(seen[id]?'Vue ✓':'Marquer comme vue')+'</button></div>'+
+    '<div class="pn"><button '+(prev?'data-open="'+prev.id+'"':'disabled')+'><small>Précédente</small>'+(prev?esc(prev.title):'—')+'</button><button '+(next?'data-open="'+next.id+'"':'disabled')+'><small>Suivante</small>'+(next?esc(next.title):'—')+'</button></div></div>';
+  sheet.classList.add('open');sheet.scrollTop=0;document.body.style.overflow='hidden';
+  track('video_open',{video_id:id,video_title:v.title,theme:v.theme});
+  var box=document.getElementById('player');
+  box.innerHTML='<div class="lock"><p>Chargement…</p></div>';
+  var allowed=member||v.free;
+  if(!allowed){lockView(box);return;}
+  getClips(id).then(function(clips){
+    if(!clips){lockView(box);return;}
+    play(box,clips,0);
+    var parts=document.getElementById('parts');
+    if(clips.length>1){parts.innerHTML=clips.map(function(_c,k){return '<button class="chip'+(k===0?' on':'')+'" data-part="'+k+'">Partie '+(k+1)+'</button>';}).join('');
+      parts.onclick=function(e){var b=e.target.closest('[data-part]');if(!b)return;
+        parts.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});b.classList.add('on');play(box,clips,+b.dataset.part);};}
+  });
+}
+function play(box,clips,k){
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(clips[k])+'?rel=0&modestbranding=1&playsinline=1" title="Vidéo TLA" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+}
+function lockView(box){
+  var msg=backendReady()?(session?"Cette vidéo est réservée aux membres.":"Connecte-toi pour regarder cette vidéo."):"Cette vidéo se débloque à l'ouverture de l'espace membre.";
+  var cta=backendReady()&&!session?'<button class="btn" data-login="1" type="button">Se connecter</button>':'<a class="btn" href="'+BUY+'" target="_blank" rel="noopener">Accéder à la bibliothèque</a>';
+  box.innerHTML='<div class="lock"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><p>'+msg+'</p>'+cta+'</div>';
+}
+function closeVideo(){sheet.classList.remove('open');sheet.innerHTML='';document.body.style.overflow='';cur=null;route();}
+
+// ---- événements
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var f=t.closest('[data-fav]');
+  if(f){e.stopPropagation();var id=f.dataset.fav;if(fav[id])delete fav[id];else{fav[id]=1;track('video_favorite',{video_id:id});}save('tla_fav',fav);
+    document.querySelectorAll('[data-fav="'+id+'"]').forEach(function(b){b.classList.toggle('on',!!fav[id]);});
+    if((location.hash||'')==='#/favoris'&&!cur)favs();return;}
+  var o=t.closest('[data-open]');if(o){openVideo(o.dataset.open);return;}
+  var g=t.closest('[data-go]');if(g){if(cur)closeVideo();go(g.dataset.go);return;}
+  var c=t.closest('[data-lv]');if(c){lv=+c.dataset.lv;library();return;}
+  if(t.closest('#x')){closeVideo();return;}
+  if(t.closest('#done')){var vid=cur;if(seen[vid])delete seen[vid];else{seen[vid]=1;track('video_complete',{video_id:vid});}save('tla_seen',seen);openVideo(vid);return;}
+  if(t.closest('#who')||t.closest('#login')||t.closest('[data-login]')){if(backendReady()&&!session){openLogin();}else{if(cur)closeVideo();go('#/compte');}return;}
+  if(t.closest('#logout')){sb.auth.signOut();return;}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){if(cur)closeVideo();closeLogin();}
+  if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.open){e.preventDefault();openVideo(e.target.dataset.open);}
+});
+
+// ---- connexion par lien magique
+var modal=document.getElementById('modal'),msgEl=document.getElementById('loginMsg');
+function openLogin(){modal.classList.add('open');document.getElementById('email').focus();}
+function closeLogin(){modal.classList.remove('open');}
+document.getElementById('close').addEventListener('click',closeLogin);
+document.getElementById('send').addEventListener('click',function(){
+  var em=document.getElementById('email').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(em)){msgEl.className='msg err';msgEl.textContent='Entre une adresse e-mail valide.';return;}
+  if(!sb){msgEl.className='msg err';msgEl.textContent='La connexion n\'est pas encore disponible.';return;}
+  msgEl.className='msg';msgEl.textContent='Envoi du lien…';
+  sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){
+    if(r.error){msgEl.className='msg err';msgEl.textContent='Impossible d\'envoyer le lien. Réessaie dans un instant.';}
+    else{msgEl.textContent='Lien envoyé. Ouvre ton e-mail et clique sur le lien pour entrer.';track('login_link_sent');}
+  });
+});
+
+// ---- routage
+function go(h){if(location.hash===h)route();else location.hash=h;}
+function route(){
+  var h=location.hash||'#/';
+  if(h==='#/bibliotheque')library();
+  else if(h.indexOf('#/theme/')===0)themePage(h.slice(8));
+  else if(h==='#/favoris')favs();
+  else if(h==='#/compte')account();
+  else home();
+  if(!cur)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){if(cur)closeVideo();else route();});
+initAuth(function(){setWho();route();});
+setWho();route();
+})();
+</script>
+</body>
+</html>
