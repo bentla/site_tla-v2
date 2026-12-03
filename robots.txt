@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /merci
+Disallow: /ancien-index.html
+Disallow: /espace-membre
+
+Sitemap: https://methode.trainlikeathlete.fr/sitemap.xml
