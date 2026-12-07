@@ -659,7 +659,9 @@ footer{padding:64px var(--gut) 48px}
   .pain-section, .coach-section, .faq-section { padding-left: 20px; padding-right: 20px; }
   .sh { font-size: clamp(29px, 8.5vw, 40px); line-height: 1; }
   .coach-img { max-height: 360px; object-position: center 18%; }
-  .recv-row, .prog-row, .testi-row, .offer-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible; padding-left: 20px; padding-right: 20px; scroll-snap-type: none; perspective: none; }
+  .recv-row, .prog-row, .offer-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible; padding-left: 20px; padding-right: 20px; scroll-snap-type: none; perspective: none; }
+  .testi-row { display: flex; gap: 12px; overflow-x: auto; padding: 12px 20px 20px; scroll-snap-type: x mandatory; perspective: none; -webkit-overflow-scrolling: touch; }
+  .testi-row::-webkit-scrollbar { display: none; }
   .recv-card, .recv-card:not(:first-child) { width: 100%; min-width: 0; flex: none; opacity: 1; }
   .recv-body { padding: 20px; }
   .recv-title { font-size: 19px; }
@@ -669,8 +671,8 @@ footer{padding:64px var(--gut) 48px}
   .prog-card-name { font-size: 13px; }
   .prog-card-desc { font-size: 11px; }
   .testi-row { justify-items: center; }
-  .testi-card, .testi-card.active { width: min(100%, 380px); min-width: 0; flex: none; aspect-ratio: 9 / 16; transform: none; }
-  .testi-thumb { opacity: 1; }
+  .testi-card, .testi-card.active { width: min(58vw, 230px); min-width: 0; max-width: 230px; flex: 0 0 min(58vw, 230px); aspect-ratio: 9 / 16; transform: none; scroll-snap-align: center; }
+  .testi-thumb { width: 100%; height: 100%; aspect-ratio: auto; opacity: 1; }
   .offer-card, .offer-card:first-child { width: 100%; min-width: 0; flex: none; opacity: 1; }
   .offer-body { padding: 20px; }
   .offer-name { font-size: 20px; }
