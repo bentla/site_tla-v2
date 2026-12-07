@@ -638,6 +638,63 @@ footer{padding:64px var(--gut) 48px}
 .bar.visible{transform:translate(-50%,0)}
 .vmodal-inner{max-width:400px}
 }
+
+/* Mise en page responsive mobile */
+@media (max-width: 899px) {
+  html { scroll-padding-top: 88px; }
+  body { overflow-x: hidden; }
+  nav { min-height: 58px; padding: 9px 16px; gap: 12px; }
+  .nav-logo img { height: 28px; }
+  .nav-right { gap: 8px; }
+  .nav-cta { min-height: 42px; display: inline-flex; align-items: center; padding: 9px 14px; font-size: 12px; }
+  .hero { height: calc(100svh - 92px); min-height: 560px; max-height: 760px; }
+  .hero-bg { background-position: 54% 22%; }
+  .hero-content { padding: 0 22px max(56px, calc(56px + env(safe-area-inset-bottom))); }
+  .hero-h { font-size: clamp(38px, 10.5vw, 58px); line-height: .94; max-width: 13ch; }
+  .hero-sub { font-size: 15px; max-width: 34ch; margin-bottom: 20px; }
+  .stats-band { padding: 0 12px 32px; }
+  .stat-item { min-width: 0; padding: 22px 6px; }
+  .stat-n { font-size: clamp(23px, 7vw, 32px); }
+  .stat-l { font-size: 8px; letter-spacing: .06em; }
+  .pain-section, .coach-section, .faq-section { padding-left: 20px; padding-right: 20px; }
+  .sh { font-size: clamp(29px, 8.5vw, 40px); line-height: 1; }
+  .coach-img { max-height: 360px; object-position: center 18%; }
+  .recv-row, .prog-row, .testi-row, .offer-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible; padding-left: 20px; padding-right: 20px; scroll-snap-type: none; perspective: none; }
+  .recv-card, .recv-card:not(:first-child) { width: 100%; min-width: 0; flex: none; opacity: 1; }
+  .recv-body { padding: 20px; }
+  .recv-title { font-size: 19px; }
+  .prog-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  .prog-card, .prog-card.active { width: 100%; min-width: 0; flex: none; aspect-ratio: 3 / 4; transform: none; box-shadow: none; }
+  .prog-card img, .prog-card.active img { opacity: 1; }
+  .prog-card-name { font-size: 13px; }
+  .prog-card-desc { font-size: 11px; }
+  .testi-row { justify-items: center; }
+  .testi-card, .testi-card.active { width: min(100%, 380px); min-width: 0; flex: none; aspect-ratio: 9 / 16; transform: none; }
+  .testi-thumb { opacity: 1; }
+  .offer-card, .offer-card:first-child { width: 100%; min-width: 0; flex: none; opacity: 1; }
+  .offer-body { padding: 20px; }
+  .offer-name { font-size: 20px; }
+  .offer-price-new { font-size: 32px; }
+  .offer-cta { min-height: 52px; display: flex; align-items: center; justify-content: center; }
+  .faq-section { padding-top: 48px; padding-bottom: 40px; }
+  .faq-q { min-height: 54px; font-size: 14px; }
+  footer { padding: 40px 20px calc(124px + env(safe-area-inset-bottom)); }
+  .footer-links { gap: 14px 18px; }
+  .footer-links a { min-height: 32px; display: inline-flex; align-items: center; }
+  .bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+  .bar-main, .bar-sec { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+  .bar-main { font-size: 14px; padding: 12px; }
+  .bar-sec { padding: 12px 14px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  nav { padding-left: 12px; padding-right: 12px; }
+  .nav-cta { padding-left: 11px; padding-right: 11px; }
+  .hero-content { padding-left: 18px; padding-right: 18px; }
+  .hero-h { font-size: 37px; }
+  .prog-row { padding-left: 14px; padding-right: 14px; gap: 10px; }
+  .recv-row, .testi-row, .offer-row { padding-left: 14px; padding-right: 14px; }
+  .bar-sec { padding-left: 11px; padding-right: 11px; }
+}
 </style>
 </head>
 <body>
@@ -1179,69 +1236,3 @@ document.addEventListener('play',function(e){
 </html>
 
 
-/* Adaptation mobile */
-@media (max-width: 899px) {
-  html { scroll-padding-top: 88px; }
-  [id] { scroll-margin-top: 88px; }
-  body { overflow-x: hidden; }
-  .page-wrap { width: 100%; overflow-x: clip; }
-  nav { min-height: 58px; padding: 9px 16px; gap: 12px; }
-  .nav-logo img { height: 28px; }
-  .nav-right { gap: 8px; }
-  .nav-cta { min-height: 42px; display: inline-flex; align-items: center; padding: 9px 14px; font-size: 12px; }
-  .hero { height: calc(100svh - 92px); min-height: 560px; max-height: 760px; }
-  .hero-bg { background-position: 54% 22%; }
-  .hero-content { padding: 0 22px max(56px, calc(56px + env(safe-area-inset-bottom))); }
-  .hero-h { font-size: clamp(38px, 10.5vw, 58px); line-height: .94; max-width: 13ch; }
-  .hero-sub { font-size: 15px; max-width: 34ch; margin-bottom: 20px; }
-  .hero-actions { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 420px; }
-  .hero-actions a { width: 100%; min-height: 50px; justify-content: center; }
-  .stats-band { padding: 0 12px 32px; }
-  .stat-item { min-width: 0; padding: 22px 6px; }
-  .stat-n { font-size: clamp(23px, 7vw, 32px); }
-  .stat-l { font-size: 8px; letter-spacing: .06em; }
-  .pain-section, .coach-section, .faq-section { padding-left: 20px; padding-right: 20px; }
-  .pain-section, .coach-section, .recv-section, .prog-section, .testi-section, .price-section, .faq-section { scroll-margin-top: 88px; }
-  .sh { font-size: clamp(29px, 8.5vw, 40px); line-height: 1; }
-  .coach-img { max-height: 360px; object-position: center 18%; }
-  .coach-quote-label { font-size: 12px; }
-  .recv-row, .prog-row, .testi-row, .offer-row {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: visible;
-    padding-left: 20px; padding-right: 20px; scroll-snap-type: none; perspective: none;
-  }
-  .recv-row { padding-bottom: 12px; }
-  .recv-card, .recv-card:not(:first-child) { width: 100%; min-width: 0; flex: none; opacity: 1; }
-  .recv-body { padding: 20px; }
-  .recv-title { font-size: 19px; }
-  .prog-row { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
-  .prog-card, .prog-card.active { width: 100%; min-width: 0; flex: none; aspect-ratio: 3 / 4; transform: none; box-shadow: none; }
-  .prog-card img, .prog-card.active img { opacity: 1; }
-  .prog-card-name { font-size: 13px; }
-  .prog-card-desc { font-size: 11px; }
-  .testi-row { justify-items: center; }
-  .testi-card, .testi-card.active { width: min(100%, 380px); min-width: 0; flex: none; aspect-ratio: 9 / 16; transform: none; }
-  .testi-thumb { opacity: 1; }
-  .offer-card, .offer-card:first-child { width: 100%; min-width: 0; flex: none; opacity: 1; }
-  .offer-body { padding: 20px; }
-  .offer-name { font-size: 20px; }
-  .offer-price-new { font-size: 32px; }
-  .offer-cta { min-height: 52px; display: flex; align-items: center; justify-content: center; }
-  .faq-section { padding-top: 48px; padding-bottom: 40px; }
-  .faq-q { min-height: 54px; font-size: 14px; }
-  footer { padding: 40px 20px calc(124px + env(safe-area-inset-bottom)); }
-  .footer-links { gap: 14px 18px; }
-  .footer-links a { min-height: 32px; display: inline-flex; align-items: center; }
-  .bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
-  .bar-main, .bar-sec { min-height: 48px; display: flex; align-items: center; justify-content: center; }
-  .bar-main { font-size: 14px; padding: 12px; }
-  .bar-sec { padding: 12px 14px; font-size: 12px; }
-}
-@media (max-width: 360px) {
-  nav { padding-left: 12px; padding-right: 12px; }
-  .nav-cta { padding-left: 11px; padding-right: 11px; }
-  .hero-content { padding-left: 18px; padding-right: 18px; }
-  .hero-h { font-size: 37px; }
-  .prog-row { padding-left: 14px; padding-right: 14px; gap: 10px; }
-  .recv-row, .testi-row, .offer-row { padding-left: 14px; padding-right: 14px; }
-  .bar-sec { padding-left: 11px; padding-right: 11px; }
-}
