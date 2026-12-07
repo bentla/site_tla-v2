@@ -563,6 +563,82 @@ footer {
   border-radius: 50px; text-decoration: none;
   border: 1px solid rgba(255,255,255,.15);
 }
+
+/* ─── VERSION ORDINATEUR (≥ 900px) : le mobile reste inchangé ─── */
+@media (min-width: 900px) {
+:root{--gut:max(40px,calc((100vw - 1160px)/2));--gut2:max(40px,calc((100vw - 1000px)/2));--gut3:max(40px,calc((100vw - 820px)/2))}
+nav{padding:16px var(--gut)}
+.nav-logo img{height:36px}
+.nav-cta{font-size:14px;padding:11px 22px}
+.hero{height:min(84vh,760px);min-height:560px}
+.hero-bg{background-position:center 20%}
+.hero-grad{background:linear-gradient(to top,#000 0%,rgba(0,0,0,0) 38%),linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.4) 42%,rgba(0,0,0,.05) 75%)}
+.hero-content{padding:0 var(--gut) 90px}
+.hero-h{font-size:clamp(64px,6.6vw,100px);line-height:.9}
+.hero-sub{font-size:20px;max-width:480px}
+.stats-band{padding:0 var(--gut) 64px}
+.stat-item{padding:36px 20px}
+.stat-n{font-size:52px}
+.stat-l{font-size:12px}
+.sh{font-size:clamp(36px,4.2vw,60px)}
+.section-label{font-size:11px;margin-bottom:14px}
+.pain-section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto 1fr;column-gap:80px;align-content:start;padding:96px var(--gut) 88px}
+.pain-section>*{grid-column:1}
+.pain-section>.pain-list{grid-column:2;grid-row:1/-1;margin-top:0}
+.pain-section>p{font-size:16px!important}
+.pain-txt strong{font-size:18px}
+.pain-txt p{font-size:15px}
+.pain-item{padding:26px 0;gap:20px}
+.coach-section{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:auto auto auto auto auto auto 1fr;column-gap:80px;align-content:start;padding:96px var(--gut) 96px}
+.coach-section>*{grid-column:2}
+.coach-section>.coach-quote-label{grid-column:1/-1;font-size:20px;max-width:780px;margin-bottom:44px}
+.coach-section>.coach-img{grid-column:1;grid-row:2/-1;height:100%;min-height:560px;max-height:680px;margin:0;object-position:center 20%}
+.coach-name{font-size:clamp(48px,5vw,76px)}
+.coach-role{font-size:12px}
+.coach-bio{font-size:16px}
+.palma li{font-size:16px}
+.recv-section{padding:96px 0}
+.recv-head{padding:0 var(--gut);margin-bottom:48px}
+.recv-head p{font-size:17px!important;max-width:620px}
+.recv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0 var(--gut);overflow:visible}
+.recv-card{opacity:1!important}
+.recv-img{aspect-ratio:16/10}
+.recv-title{font-size:22px}
+.recv-desc{font-size:14px}
+.recv-items li{font-size:14px}
+.prog-section{padding:96px 0 0}
+.prog-head{padding:0 var(--gut);margin-bottom:12px}
+.prog-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:32px var(--gut) 96px;overflow:visible}
+.prog-card,.prog-card.active{transform:none;box-shadow:none;transition:transform .3s}
+.prog-card:hover{transform:translateY(-8px)}
+.prog-card img{opacity:1}
+.prog-card-name{font-size:16px}
+.prog-card-desc{font-size:13px}
+.prog-dots{display:none}
+.testi-section{padding:96px 0}
+.testi-head{padding:0 var(--gut2);margin-bottom:40px}
+.testi-head p{font-size:16px!important;max-width:620px}
+.testi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0 var(--gut2);overflow:visible;perspective:none}
+.testi-card,.testi-card.active{transform:none;aspect-ratio:4/5}
+.testi-thumb{opacity:1;height:100%;aspect-ratio:auto}
+.testi-card{cursor:pointer}
+.price-section{padding:96px 0 110px}
+.price-head{padding:0 var(--gut2);margin-bottom:48px}
+.offer-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding:0 var(--gut2);overflow:visible}
+.offer-card{opacity:1!important;display:flex;flex-direction:column}
+.offer-body{flex:1;display:flex;flex-direction:column;padding:32px}
+.offer-cta{margin-top:auto}
+.offer-name{font-size:26px}
+.offer-desc{font-size:15px}
+.offer-features li{font-size:15px}
+.faq-section{padding:96px var(--gut3)}
+.faq-q{font-size:17px}
+.faq-a{font-size:15px}
+footer{padding:64px var(--gut) 48px}
+.bar{left:50%;right:auto;bottom:18px;width:min(560px,92vw);border-radius:50px;padding:10px 12px;transform:translate(-50%,160%);border:1px solid rgba(255,255,255,.12)}
+.bar.visible{transform:translate(-50%,0)}
+.vmodal-inner{max-width:400px}
+}
 </style>
 </head>
 <body>
