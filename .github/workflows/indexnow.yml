@@ -1,0 +1,60 @@
+name: IndexNow - page RingSide
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      SITE_URL: https://methode.trainlikeathlete.fr/
+      INDEXNOW_KEY: 0df7c53f787e19f58c165411fa90d2a9
+    steps:
+      - name: Wait for the matching Netlify production page
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --retry 2 --max-time 20 \
+            "https://raw.githubusercontent.com/bentla/site_tla-v2/$GITHUB_SHA/index.html" -o expected.html
+          ready=false
+          for i in $(seq 1 15); do
+            if curl --fail --silent --show-error --compressed --max-time 10 \
+                -H 'Cache-Control: no-cache' "$SITE_URL" -o live.html && \
+              cmp -s expected.html live.html; then
+              ready=true
+              break
+            fi
+            sleep 15
+          done
+          if [ "$ready" != true ]; then
+            echo '::error::Matching Netlify page not confirmed; no IndexNow request sent.'
+            exit 1
+          fi
+      - name: Verify the ownership file and submit the canonical URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          hosted=$(curl --fail --silent --show-error --max-time 15 "${SITE_URL}${INDEXNOW_KEY}.txt")
+          test "$hosted" = "$INDEXNOW_KEY"
+          status=$(curl --silent --show-error --max-time 30 --get \
+            --data-urlencode "url=$SITE_URL" \
+            --data-urlencode "key=$INDEXNOW_KEY" \
+            --output /dev/null --write-out '%{http_code}' \
+            https://api.indexnow.org/indexnow)
+          echo "IndexNow HTTP status: $status"
+          case "$status" in
+            200|202) ;;
+            *) exit 1 ;;
+          esac
