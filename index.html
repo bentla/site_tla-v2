@@ -20,10 +20,107 @@
 <meta name="twitter:description" content="Programme vidéo en 60 jours, corrections personnalisées, accès à vie.">
 <meta name="twitter:image" content="https://methode.trainlikeathlete.fr/hero-video-poster.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://methode.trainlikeathlete.fr/#org","name":"Train Like Athlete","url":"https://methode.trainlikeathlete.fr/","logo":"https://methode.trainlikeathlete.fr/logo-tla.png","email":"contact@trainlikeathlete.fr"},
-{"@type":"Course","name":"Méthode TLA : apprendre la boxe seul chez soi en 60 jours","description":"Programme vidéo de boxe en 60 jours avec corrections personnalisées par un double champion de France. Accès à vie aux modules.","inLanguage":"fr","provider":{"@id":"https://methode.trainlikeathlete.fr/#org"},"offers":[{"@type":"Offer","name":"Méthode TLA 60 jours","price":"197","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://methode.trainlikeathlete.fr/#pricing"},{"@type":"Offer","name":"Bibliothèque vidéo","price":"39.90","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://methode.trainlikeathlete.fr/#pricing"}]}
-]}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://methode.trainlikeathlete.fr/#org",
+      "name": "Train Like Athlete",
+      "url": "https://methode.trainlikeathlete.fr/",
+      "logo": "https://methode.trainlikeathlete.fr/logo-tla.png",
+      "email": "contact@trainlikeathlete.fr",
+      "sameAs": [
+        "https://www.trainlikeathlete.fr/",
+        "https://www.instagram.com/coach_ben_tla/",
+        "https://www.youtube.com/channel/UCm4IuY5Q8TSnrLiiJFQ6xyg"
+      ],
+      "founder": {
+        "@id": "https://www.trainlikeathlete.fr/qui-suis-je#person"
+      }
+    },
+    {
+      "@type": "Course",
+      "name": "RingSide – Méthode TLA : apprendre la boxe chez soi",
+      "description": "Programme de boxe anglaise en ligne comprenant plus de 100 vidéos structurées accessibles à vie. L’offre RingSide + Coaching personnel inclut 60 jours d’accompagnement WhatsApp et des corrections vidéo par Coach Ben.",
+      "inLanguage": "fr",
+      "provider": {
+        "@id": "https://methode.trainlikeathlete.fr/#org"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "RingSide + Coaching personnel (60 jours)",
+          "price": "197",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://methode.trainlikeathlete.fr/#pricing"
+        },
+        {
+          "@type": "Offer",
+          "name": "RingSide Bibliothèque",
+          "price": "39.90",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://methode.trainlikeathlete.fr/#pricing"
+        }
+      ],
+      "@id": "https://methode.trainlikeathlete.fr/#ringside",
+      "url": "https://methode.trainlikeathlete.fr/",
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "instructor": {
+          "@id": "https://www.trainlikeathlete.fr/qui-suis-je#person"
+        }
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.trainlikeathlete.fr/qui-suis-je#person",
+      "name": "Bengoro Bamba",
+      "alternateName": [
+        "Coach Ben",
+        "Coach TLA",
+        "Coach Ben TLA"
+      ],
+      "url": "https://www.trainlikeathlete.fr/qui-suis-je",
+      "jobTitle": "Coach de boxe anglaise et préparateur physique",
+      "image": "https://methode.trainlikeathlete.fr/coach-ben-victory.jpg",
+      "worksFor": {
+        "@id": "https://methode.trainlikeathlete.fr/#org"
+      },
+      "knowsAbout": [
+        "Boxe anglaise",
+        "Entraînement de boxe",
+        "Préparation physique"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/coach_ben_tla/",
+        "https://www.youtube.com/channel/UCm4IuY5Q8TSnrLiiJFQ6xyg",
+        "https://www.les-sports.info/bengoro-bamba-boxe-amateur-spf547785.html"
+      ],
+      "award": [
+        "Champion de France de boxe anglaise (deux titres)",
+        "Médaille de bronze aux championnats du monde universitaires 2016",
+        "Médaille de bronze aux Jeux méditerranéens 2018"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://methode.trainlikeathlete.fr/#webpage",
+      "url": "https://methode.trainlikeathlete.fr/",
+      "name": "Apprendre la boxe seul à la maison en 60 jours | Méthode TLA, Coach Ben",
+      "inLanguage": "fr",
+      "mainEntity": {
+        "@id": "https://methode.trainlikeathlete.fr/#ringside"
+      },
+      "about": {
+        "@id": "https://www.trainlikeathlete.fr/qui-suis-je#person"
+      }
+    }
+  ]
+}
 </script>
 <script>
 (function(){
@@ -703,11 +800,11 @@ footer{padding:64px var(--gut) 48px}
 
 <!-- SITE HEADER (sticky) -->
 <div class="site-header">
-<div class="promo-bar" id="promoBar">La méthode d'un <em>médaillé de bronze aux Championnats du Monde</em></div>
+<div class="promo-bar" id="promoBar">La méthode d'un <em>médaillé de bronze aux championnats du monde universitaires</em></div>
 <script>
 (function(){
   var msgs = [
-    'La méthode d\'un <em>médaillé de bronze aux Championnats du Monde</em>',
+    'La méthode d\'un <em>médaillé de bronze aux championnats du monde universitaires</em>',
     'Apprends la boxe, transforme ton mindset et ton physique.'
   ];
   var i = 0, el = document.getElementById('promoBar');
@@ -810,15 +907,16 @@ footer{padding:64px var(--gut) 48px}
   <img src="coach-ben-victory.jpg" alt="Coach Ben Bamba, double champion de France" class="coach-img">
   <h2 class="coach-name">Coach<br><em>Ben.</em></h2>
   <p class="coach-role">Bengoro Bamba &middot; Double champion de France</p>
-  <p class="coach-bio" style="margin-bottom:20px">J'ai passé plus de 15 ans sur le ring. Plus de 110 combats. Double champion de France. Médaillé de bronze aux Championnats du Monde. J'ai passé ma vie auprès des meilleurs athlètes et coachs élite du circuit.</p>
+  <p class="coach-bio" style="margin-bottom:20px">J'ai passé plus de 15 ans sur le ring. Plus de 110 combats. Double champion de France. Médaillé de bronze aux championnats du monde universitaires. J'ai passé ma vie auprès des meilleurs athlètes et coachs élite du circuit.</p>
   <p class="coach-bio">J'ai construit ma méthode sur ce que j'ai observé : les erreurs que font la plupart des débutants, pourquoi ils stagnent, et comment faire progresser quelqu'un rapidement. C'est pour ça que mes élèves voient des résultats. Vite. Et visiblement.</p>
   <ul class="palma">
-    <li>110 combats professionnels</li>
+    <li>Plus de 100 combats en boxe olympique et 3 victoires professionnelles</li>
     <li>2&#215; Champion de France de boxe anglaise</li>
-    <li>Médaille de bronze aux Championnats du Monde 2016</li>
+    <li>Médaille de bronze aux championnats du monde universitaires 2016</li>
     <li>Médaille de bronze aux Jeux Méditerranéens 2018</li>
     <li>Coach diplômé d'État</li>
   </ul>
+  <p class="coach-bio" style="margin-top:16px"><a href="https://www.trainlikeathlete.fr/qui-suis-je" style="color:inherit;text-decoration:underline">Découvre mon parcours</a> · <a href="https://www.ffboxe.com/quatre-medailles/" style="color:inherit;text-decoration:underline">Mon résultat aux Mondiaux universitaires (FFBoxe)</a></p>
 </section>
 
 <!-- CE QUE TU REÇOIS -->
