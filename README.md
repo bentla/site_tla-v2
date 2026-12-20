@@ -16,3 +16,4 @@ contact@trainlikeathlete.fr
 - Au clic sur une offre, le lien Stripe reçoit `client_reference_id` = `tla-v1_o-<offre>_c-<canal>_f-<1er canal>_v-<canal de la visite>` (+ `_g-<id GA>` seulement si la mesure est acceptée). Aucune donnée personnelle.
 - `netlify/functions/stripe-webhook.mjs` : reçoit `checkout.session.completed` / `async_payment_succeeded` et envoie UN `purchase` à GA4 (Measurement Protocol, transaction_id = id de session Stripe). Variables Netlify : `STRIPE_WEBHOOK_SECRET`, `GA4_API_SECRET`.
 - Liens Wix → RingSide : utiliser `?utm_source=blog_wix&utm_medium=article&utm_content=<slug-article>`.
+- Webhook Stripe « RingSide GA4 achats » et variables Netlify configurés le 20/12/2026.
