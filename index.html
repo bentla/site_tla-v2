@@ -141,6 +141,99 @@ function loadGA(){if(loaded)return;loaded=true;gtag('config',GA_ID,{anonymize_ip
 function getChoice(){try{return localStorage.getItem('tla_consent');}catch(e){return null;}}
 window.__tlaConsent={get:getChoice,apply:function(c,save){if(save!==false){try{localStorage.setItem('tla_consent',c);}catch(e){}}if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});loadGA();}}};
 window.tlaTrack=function(n,p){if(getChoice()==='granted'){gtag('event',n,p||{});}};
+
+// Offres RingSide (identifiées par le lien Stripe, prix actuels)
+var OFFERS={
+  '8x26oIc3O3fBcIRdhn7kc09':{key:'coaching',id:'ringside-coaching',name:'RingSide Coaching',price:197},
+  '6oU4gA6Ju5nJdMV1yF7kc0c':{key:'biblio',id:'ringside-bibliotheque',name:'RingSide Bibliothèque',price:39.9}
+};
+window.__tlaOffer=function(href){for(var k in OFFERS){if(href.indexOf(k)>-1)return OFFERS[k];}return null;};
+
+// Origine de la visite : UTM d'abord, puis site de provenance. Rien d'inventé : sans indice, "inconnu" ou "direct".
+var AI_HOSTS={'chatgpt.com':'chatgpt','chat.openai.com':'chatgpt','claude.ai':'claude','gemini.google.com':'gemini','bard.google.com':'gemini','perplexity.ai':'perplexity','copilot.microsoft.com':'copilot','copilot.cloud.microsoft':'copilot'};
+function clean(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,30);}
+function fromSource(src,med){
+  var s=String(src||'').toLowerCase(),m=String(med||'').toLowerCase();
+  if(/chatgpt|openai/.test(s))return 'chatgpt';
+  if(/claude|anthropic/.test(s))return 'claude';
+  if(/gemini|bard/.test(s))return 'gemini';
+  if(/perplexity/.test(s))return 'perplexity';
+  if(/copilot/.test(s))return 'copilot';
+  if(/youtube|^yt$/.test(s))return 'youtube';
+  if(/instagram|^ig$/.test(s))return 'instagram';
+  if(/facebook|^fb$/.test(s))return 'facebook';
+  if(/whatsapp/.test(s))return 'whatsapp';
+  if(/laboxeanglaise|wordpress/.test(s))return 'blogwordpress';
+  if(/blogwix|blog_wix|blog-wix/.test(s))return 'blogwix';
+  if(/trainlikeathlete|wix/.test(s))return /blog|article/.test(m)?'blogwix':'sitewix';
+  if(/email|e-mail|newsletter|brevo|sendinblue/.test(s+' '+m))return 'email';
+  if(/google/.test(s))return 'google';
+  if(/bing/.test(s))return 'bing';
+  return 'utmautre';
+}
+function fromReferrer(ref){
+  var h='',p='';try{var r=new URL(ref);h=r.hostname.toLowerCase();p=r.pathname;}catch(e){return null;}
+  if(!h)return null;
+  if(h===location.hostname)return 'interne';
+  for(var k in AI_HOSTS){if(h===k||h.slice(-(k.length+1))==='.'+k)return AI_HOSTS[k];}
+  if(/(^|\.)mail\.google\.com$|outlook\.(live|office|office365)\.com$|mail\.yahoo\.|webmail|mail\.proton|courrier|laposte\.net$|orange\.fr$|sfr\.fr$|free\.fr$/.test(h))return 'email';
+  if(/(^|\.)google\.[a-z.]+$/.test(h))return 'google';
+  if(/(^|\.)bing\.com$/.test(h))return 'bing';
+  if(/(^|\.)(youtube\.com|youtu\.be)$/.test(h))return 'youtube';
+  if(/(^|\.)instagram\.com$/.test(h))return 'instagram';
+  if(/(^|\.)(facebook\.com|fb\.com|messenger\.com)$/.test(h))return 'facebook';
+  if(/(^|\.)(whatsapp\.com|wa\.me)$/.test(h))return 'whatsapp';
+  if(/(^|\.)laboxeanglaise\.blog$/.test(h))return 'blogwordpress';
+  if(/(^|\.)trainlikeathlete\.fr$/.test(h))return /^\/(post|blog)/.test(p)?'blogwix':'sitewix';
+  if(/(^|\.)(duckduckgo\.com|qwant\.com|ecosia\.org|search\.yahoo\.com|search\.brave\.com|yandex\.[a-z]+)$/.test(h))return 'moteurautre';
+  return 'referent';
+}
+var qs;try{qs=new URL(location.href).searchParams;}catch(e){qs=null;}
+var uSrc=qs&&qs.get('utm_source'),uMed=qs&&qs.get('utm_medium'),uCamp=qs&&qs.get('utm_campaign'),uCont=qs&&qs.get('utm_content');
+var refCh=fromReferrer(document.referrer),refHost='';try{refHost=new URL(document.referrer).hostname;}catch(e){}
+var ch=uSrc?fromSource(uSrc,uMed):(refCh===null?'direct':refCh);
+var attr={visit:(ch==='interne'?'inconnu':ch),channel:ch,first:ch,source:uSrc?clean(uSrc):clean(refHost),medium:clean(uMed),campaign:clean(uCamp),content:clean(uCont)};
+// Mémoire de la première provenance (30 jours), uniquement après accord
+function remember(){
+  try{
+    var saved=JSON.parse(localStorage.getItem('tla_attr')||'null'),now=Date.now();
+    if(saved&&now-saved.ts<30*864e5){
+      attr.first=saved.ch;
+      if(ch==='interne'||ch==='direct'){if(saved.last){attr.channel=saved.last;}}
+      if(ch!=='interne'&&ch!=='direct'){saved.last=ch;}
+      localStorage.setItem('tla_attr',JSON.stringify(saved));
+    }else if(ch!=='interne'){
+      localStorage.setItem('tla_attr',JSON.stringify({ch:ch,last:ch,ts:now}));
+    }
+  }catch(e){}
+  if(attr.channel==='interne')attr.channel='inconnu';
+  if(attr.first==='interne')attr.first='inconnu';
+}
+if(ch==='interne'){attr.channel='inconnu';attr.first='inconnu';}
+var gaIds={cid:'',sid:''};
+attr.ref=function(offerKey){
+  var r='tla-v1_o-'+offerKey+'_c-'+attr.channel+'_f-'+attr.first+'_v-'+attr.visit;
+  if(getChoice()==='granted'){
+    var cid=gaIds.cid;
+    if(!cid){try{var m=document.cookie.match(/(?:^|; )_ga=GA\d+\.\d+\.(\d+\.\d+)/);if(m)cid=m[1];}catch(e){}}
+    if(cid)r+='_g-'+String(cid).replace(/\./g,'-');
+    if(gaIds.sid)r+='_s-'+gaIds.sid;
+  }
+  return r.replace(/[^A-Za-z0-9_-]/g,'').slice(0,200);
+};
+window.__tlaAttr=attr;
+var baseApply=window.__tlaConsent.apply;
+window.__tlaConsent.apply=function(c,save){
+  if(c==='granted'){
+    remember();
+    gtag('set',{tla_channel:attr.channel,tla_first_channel:attr.first,tla_visit_channel:attr.visit});
+  }
+  baseApply(c,save);
+  if(c==='granted'){
+    gtag('get',GA_ID,'client_id',function(v){if(v)gaIds.cid=v;});
+    gtag('get',GA_ID,'session_id',function(v){if(v)gaIds.sid=String(v);});
+  }
+};
 if(getChoice()==='granted'){window.__tlaConsent.apply('granted',false);}
 })();
 </script>
@@ -1324,8 +1417,12 @@ document.addEventListener('click',function(e){
   var a=e.target.closest('a,button'); if(!a) return;
   var href=a.getAttribute('href')||'', txt=(a.textContent||'').trim().slice(0,60);
   if(href.indexOf('buy.stripe.com')>-1){
-    var big=href.indexOf('6oU4gA6Ju5nJdMV1yF7kc0c')>-1;
-    tlaTrack('begin_checkout',{currency:'EUR',value:big?197:39.9,items:[{item_name:big?'Methode TLA 60 jours':'Bibliotheque video'}],link_text:txt});
+    var offer=window.__tlaOffer(href);
+    if(offer){
+      // Ajoute l'origine de la visite au lien Stripe (client_reference_id), sans toucher au lien de base
+      try{var u=new URL(href);u.searchParams.set('client_reference_id',window.__tlaAttr.ref(offer.key));a.setAttribute('href',u.toString());}catch(err){}
+      tlaTrack('begin_checkout',{currency:'EUR',value:offer.price,items:[{item_id:offer.id,item_name:offer.name,item_category:'RingSide',price:offer.price,quantity:1}],link_text:txt});
+    }
   } else if(href.indexOf('mailto:')===0){
     tlaTrack('contact_click',{link_text:txt});
   } else if(a.closest('#drawer')){
@@ -1352,14 +1449,27 @@ if('IntersectionObserver' in window){
   var seen={};
   var io=new IntersectionObserver(function(es){es.forEach(function(en){
     if(en.isIntersecting){var id=en.target.id||en.target.className.split(' ')[0];
-      if(!seen[id]){seen[id]=1;tlaTrack('section_view',{section:id});}}
+      if(!seen[id]){seen[id]=1;tlaTrack('section_view',{section:id});
+        if(id==='pricing'){tlaTrack('view_item_list',{item_list_id:'ringside_offres',item_list_name:'Offres RingSide',items:[
+          {item_id:'ringside-coaching',item_name:'RingSide Coaching',item_category:'RingSide',price:197,quantity:1,index:0},
+          {item_id:'ringside-bibliotheque',item_name:'RingSide Bibliothèque',item_category:'RingSide',price:39.9,quantity:1,index:1}]});}}}
   });},{threshold:.4});
   document.querySelectorAll('section').forEach(function(s){io.observe(s);});
 }
 
 // Vidéos de témoignage
+function vname(v){return (v.currentSrc||v.getAttribute('src')||v.id||'').split('/').pop().split('?')[0];}
+var vdone={};
 document.addEventListener('play',function(e){
-  if(e.target && e.target.tagName==='VIDEO'){tlaTrack('video_play',{video:(e.target.currentSrc||e.target.id||'').split('/').pop()});}
+  var v=e.target; if(!v||v.tagName!=='VIDEO')return;
+  var n=vname(v); if(!n)return;
+  tlaTrack('video_play',{video:n,video_type:'temoignage'});
+},true);
+document.addEventListener('timeupdate',function(e){
+  var v=e.target; if(!v||v.tagName!=='VIDEO'||!v.duration)return;
+  var n=vname(v),pc=v.currentTime/v.duration;
+  if(pc>=.5&&!vdone[n+'50']){vdone[n+'50']=1;tlaTrack('video_progress',{video:n,video_type:'temoignage',video_percent:50});}
+  if(pc>=.95&&!vdone[n+'100']){vdone[n+'100']=1;tlaTrack('video_complete',{video:n,video_type:'temoignage'});}
 },true);
 })();
 </script>
