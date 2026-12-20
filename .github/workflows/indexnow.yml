@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - '.github/workflows/indexnow.yml'
   workflow_dispatch:
 
 permissions:
@@ -17,29 +18,81 @@ concurrency:
 jobs:
   notify:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 7
     env:
       SITE_URL: https://methode.trainlikeathlete.fr/
       INDEXNOW_KEY: 0df7c53f787e19f58c165411fa90d2a9
     steps:
-      - name: Wait for the matching Netlify production page
+      - name: Wait for matching public SEO content
         shell: bash
         run: |
           set -euo pipefail
+          cat > compare.py <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re, sys
+
+          def norm(s):
+              return re.sub(r'\s+', '', s)
+
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.body = False
+                  self.title = False
+                  self.skip = 0
+                  self.text = []
+                  self.titles = []
+                  self.meta = {}
+                  self.alts = []
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  if tag == 'body': self.body = True
+                  if tag == 'title': self.title = True
+                  if tag in ('script', 'style', 'noscript', 'template'): self.skip += 1
+                  if tag == 'meta' and a.get('name', '').lower() in ('description', 'robots'):
+                      self.meta[a['name'].lower()] = norm(a.get('content') or '')
+                  if tag == 'link' and a.get('rel', '').lower() == 'canonical':
+                      self.meta['canonical'] = a.get('href') or ''
+                  if tag == 'img': self.alts.append(norm(a.get('alt') or ''))
+              def handle_endtag(self, tag):
+                  if tag == 'body': self.body = False
+                  if tag == 'title': self.title = False
+                  if tag in ('script', 'style', 'noscript', 'template'): self.skip = max(0, self.skip - 1)
+              def handle_data(self, data):
+                  if self.skip: return
+                  if self.title: self.titles.append(data)
+                  if self.body: self.text.append(data)
+              def fingerprint(self):
+                  return {'title': norm(''.join(self.titles)), 'body': norm(''.join(self.text)),
+                          'meta': self.meta, 'image_alts': sorted(self.alts)}
+
+          def read(path):
+              p = Page()
+              p.feed(Path(path).read_text(encoding='utf-8-sig'))
+              return p.fingerprint()
+
+          expected, live = map(read, sys.argv[1:])
+          fields = [k for k in expected if expected[k] != live[k]]
+          valid = bool(expected['title']) and len(expected['body']) > 1000 and expected['meta'].get('canonical') == 'https://methode.trainlikeathlete.fr/'
+          print('SEO fields differing:', ', '.join(fields) or 'none')
+          print('Source and live text lengths:', len(expected['body']), len(live['body']))
+          sys.exit(0 if valid and not fields else 1)
+          PY
           curl --fail --silent --show-error --retry 2 --max-time 20 \
             "https://raw.githubusercontent.com/bentla/site_tla-v2/$GITHUB_SHA/index.html" -o expected.html
           ready=false
-          for i in $(seq 1 15); do
+          for i in $(seq 1 10); do
             if curl --fail --silent --show-error --compressed --max-time 10 \
                 -H 'Cache-Control: no-cache' "$SITE_URL" -o live.html && \
-              cmp -s expected.html live.html; then
+              python3 compare.py expected.html live.html; then
               ready=true
               break
             fi
             sleep 15
           done
           if [ "$ready" != true ]; then
-            echo '::error::Matching Netlify page not confirmed; no IndexNow request sent.'
+            echo '::error::Matching public SEO content not confirmed; no IndexNow request sent.'
             exit 1
           fi
       - name: Verify the ownership file and submit the canonical URL
