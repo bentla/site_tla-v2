@@ -164,7 +164,7 @@ function fromSource(src,med){
   if(/facebook|^fb$/.test(s))return 'facebook';
   if(/whatsapp/.test(s))return 'whatsapp';
   if(/laboxeanglaise|wordpress/.test(s))return 'blogwordpress';
-  if(/blogwix|blog_wix|blog-wix/.test(s))return 'blogwix';
+  if(/blogwix|blog_wix|blog-wix/.test(s)||s==='blog')return 'blogwix';
   if(/trainlikeathlete|wix/.test(s))return /blog|article/.test(m)?'blogwix':'sitewix';
   if(/email|e-mail|newsletter|brevo|sendinblue/.test(s+' '+m))return 'email';
   if(/google/.test(s))return 'google';
