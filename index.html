@@ -137,7 +137,7 @@ window.gtag=window.gtag||function(){dataLayer.push(arguments);};
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 gtag('js',new Date());
 var loaded=false;
-function loadGA(){if(loaded)return;loaded=true;gtag('config',GA_ID,{anonymize_ip:true});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);}
+function loadGA(){if(loaded)return;loaded=true;var cfg={anonymize_ip:true};var ex=window.__tlaGaParams||{};for(var k in ex){cfg[k]=ex[k];}gtag('config',GA_ID,cfg);var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);}
 function getChoice(){try{return localStorage.getItem('tla_consent');}catch(e){return null;}}
 window.__tlaConsent={get:getChoice,apply:function(c,save){if(save!==false){try{localStorage.setItem('tla_consent',c);}catch(e){}}if(c==='granted'){gtag('consent','update',{analytics_storage:'granted'});loadGA();}}};
 window.tlaTrack=function(n,p){if(getChoice()==='granted'){gtag('event',n,p||{});}};
@@ -226,7 +226,7 @@ var baseApply=window.__tlaConsent.apply;
 window.__tlaConsent.apply=function(c,save){
   if(c==='granted'){
     remember();
-    gtag('set',{tla_channel:attr.channel,tla_first_channel:attr.first,tla_visit_channel:attr.visit});
+    window.__tlaGaParams={tla_channel:attr.channel,tla_first_channel:attr.first,tla_visit_channel:attr.visit};
   }
   baseApply(c,save);
   if(c==='granted'){
