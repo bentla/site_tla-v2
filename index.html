@@ -191,6 +191,9 @@ function fromReferrer(ref){
 var qs;try{qs=new URL(location.href).searchParams;}catch(e){qs=null;}
 var uSrc=qs&&qs.get('utm_source'),uMed=qs&&qs.get('utm_medium'),uCamp=qs&&qs.get('utm_campaign'),uCont=qs&&qs.get('utm_content');
 var refCh=fromReferrer(document.referrer),refHost='';try{refHost=new URL(document.referrer).hostname;}catch(e){}
+var tRef=qs&&qs.get('tla_ref');
+// Visite passée par une autre page du site (ex. /coach-ben/) : on reprend l'origine qu'elle a transmise
+if(!uSrc&&(refCh==='interne')&&tRef&&/^[a-z0-9.-]{1,100}$/i.test(tRef)){refCh=(tRef==='direct')?null:fromReferrer('https://'+tRef+'/');refHost=tRef==='direct'?'':tRef;}
 var ch=uSrc?fromSource(uSrc,uMed):(refCh===null?'direct':refCh);
 var attr={visit:(ch==='interne'?'inconnu':ch),channel:ch,first:ch,source:uSrc?clean(uSrc):clean(refHost),medium:clean(uMed),campaign:clean(uCamp),content:clean(uCont)};
 // Mémoire de la première provenance (30 jours), uniquement après accord

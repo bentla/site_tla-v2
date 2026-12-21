@@ -408,4 +408,19 @@ html:has(.photo-dialog[open]){overflow:hidden}
   }
 })();
 </script>
+<script>
+// Transmet l'origine de la visite (UTM ou site de provenance) aux liens vers RingSide, sans cookie ni stockage
+(function(){try{
+var here=new URL(location.href),keep={};
+['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){var v=here.searchParams.get(k);if(v)keep[k]=v;});
+var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+if(ref===location.hostname)ref='';
+document.querySelectorAll('a[href^="https://methode.trainlikeathlete.fr/"]').forEach(function(a){
+  var u=new URL(a.href);if(u.pathname!=='/')return;
+  if(Object.keys(keep).length){for(var k in keep)u.searchParams.set(k,keep[k]);}
+  else{u.searchParams.set('tla_ref',ref||'direct');}
+  a.href=u.toString();
+});
+}catch(e){}})();
+</script>
 </body></html>
